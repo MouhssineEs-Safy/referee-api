@@ -29,6 +29,8 @@ This is a complete REST API for managing FIFA World Cup 2026 referees, matches, 
    DB_PASS=postgres
    DB_NAME=referee_db
    PORT=3000
+   JWT_SECRET=supersecret_fifa_key_2026
+   JWT_EXPIRES_IN=1d
    ```
    *Make sure you have created the database `referee_db` in PostgreSQL.*
 
@@ -47,6 +49,12 @@ npm start
 ```
 
 ## API Routes
+
+### Authentication
+- `POST /auth/register` - Register a new user
+- `POST /auth/login` - Login and get JWT token
+
+*Note: Most routes below (except `GET`) require a valid JWT token (`Bearer <token>`) and Admin role.*
 
 ### Arbitres
 - `GET /arbitres` - Get all referees

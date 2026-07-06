@@ -6,6 +6,101 @@
   },
   "item": [
     {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"email\": \"admin@fifa.com\",\n    \"password\": \"password123\",\n    \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.environment.set(\"jwt_token\", jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@fifa.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Arbitres",
       "item": [
         {
@@ -25,9 +120,23 @@
             "url": {
               "raw": "http://localhost:3000/arbitres",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres"]
+              "path": [
+                "arbitres"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -39,9 +148,13 @@
             "url": {
               "raw": "http://localhost:3000/arbitres",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres"]
+              "path": [
+                "arbitres"
+              ]
             }
           }
         },
@@ -53,9 +166,14 @@
             "url": {
               "raw": "http://localhost:3000/arbitres/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres", "1"]
+              "path": [
+                "arbitres",
+                "1"
+              ]
             }
           }
         },
@@ -67,9 +185,15 @@
             "url": {
               "raw": "http://localhost:3000/arbitres/1/matchs",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres", "1", "matchs"]
+              "path": [
+                "arbitres",
+                "1",
+                "matchs"
+              ]
             }
           }
         },
@@ -90,9 +214,24 @@
             "url": {
               "raw": "http://localhost:3000/arbitres/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres", "1"]
+              "path": [
+                "arbitres",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -104,9 +243,24 @@
             "url": {
               "raw": "http://localhost:3000/arbitres/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["arbitres", "1"]
+              "path": [
+                "arbitres",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         }
@@ -132,9 +286,23 @@
             "url": {
               "raw": "http://localhost:3000/matchs",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs"]
+              "path": [
+                "matchs"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -146,9 +314,13 @@
             "url": {
               "raw": "http://localhost:3000/matchs",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs"]
+              "path": [
+                "matchs"
+              ]
             }
           }
         },
@@ -160,9 +332,14 @@
             "url": {
               "raw": "http://localhost:3000/matchs/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs", "1"]
+              "path": [
+                "matchs",
+                "1"
+              ]
             }
           }
         },
@@ -174,9 +351,15 @@
             "url": {
               "raw": "http://localhost:3000/matchs/1/arbitres",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs", "1", "arbitres"]
+              "path": [
+                "matchs",
+                "1",
+                "arbitres"
+              ]
             }
           }
         },
@@ -197,9 +380,24 @@
             "url": {
               "raw": "http://localhost:3000/matchs/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs", "1"]
+              "path": [
+                "matchs",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -211,9 +409,24 @@
             "url": {
               "raw": "http://localhost:3000/matchs/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["matchs", "1"]
+              "path": [
+                "matchs",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         }
@@ -239,9 +452,23 @@
             "url": {
               "raw": "http://localhost:3000/affectations",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["affectations"]
+              "path": [
+                "affectations"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -253,9 +480,13 @@
             "url": {
               "raw": "http://localhost:3000/affectations",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["affectations"]
+              "path": [
+                "affectations"
+              ]
             }
           }
         },
@@ -267,9 +498,14 @@
             "url": {
               "raw": "http://localhost:3000/affectations/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["affectations", "1"]
+              "path": [
+                "affectations",
+                "1"
+              ]
             }
           }
         },
@@ -290,9 +526,24 @@
             "url": {
               "raw": "http://localhost:3000/affectations/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["affectations", "1"]
+              "path": [
+                "affectations",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -304,9 +555,24 @@
             "url": {
               "raw": "http://localhost:3000/affectations/1",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["affectations", "1"]
+              "path": [
+                "affectations",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         }

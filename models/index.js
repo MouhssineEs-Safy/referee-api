@@ -2,6 +2,7 @@ const sequelize = require("../config/database");
 const Arbitre = require("./arbitre.model");
 const Match = require("./match.model");
 const Affectation = require("./affectation.model");
+const User = require("./user.model");
 
 // Define associations
 Arbitre.hasMany(Affectation, { foreignKey: "arbitreId", as: "affectations" });
@@ -14,5 +15,6 @@ module.exports = {
   sequelize,
   Arbitre,
   Match,
-  Affectation
+  Affectation,
+  User
 };

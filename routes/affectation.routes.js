@@ -9,10 +9,12 @@ const {
   deleteAffectation
 } = require("../controllers/affectation.controller");
 
-router.post("/", validateAffectation, createAffectation);
-router.get("/", getAffectations);
-router.get("/:id", getAffectationById);
-router.put("/:id", validateAffectation, updateAffectation);
-router.delete("/:id", deleteAffectation);
+const { authenticate, authorize } = require("../middlewares/auth.middleware");
+
+router.post("/", authenticate, authorize("admin", "commissaire"), validateAffectation, createAffectation);
+router.get("/", authenticate, getAffectations);
+router.get("/:id", authenticate, getAffectationById);
+router.put("/:id", authenticate, authorize("admin", "commissaire"), validateAffectation, updateAffectation);
+router.delete("/:id", authenticate, authorize("admin", "commissaire"), deleteAffectation);
 
 module.exports = router;

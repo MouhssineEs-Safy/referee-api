@@ -10,11 +10,13 @@ const {
   getArbitreMatchs
 } = require("../controllers/arbitre.controller");
 
-router.post("/", validateArbitre, createArbitre);
-router.get("/", getArbitres);
-router.get("/:id", getArbitreById);
-router.put("/:id", validateArbitre, updateArbitre);
-router.delete("/:id", deleteArbitre);
-router.get("/:id/matchs", getArbitreMatchs);
+const { authenticate, authorize } = require("../middlewares/auth.middleware");
+
+router.post("/", authenticate, authorize("admin", "commissaire"), validateArbitre, createArbitre);
+router.get("/", authenticate, getArbitres);
+router.get("/:id", authenticate, getArbitreById);
+router.put("/:id", authenticate, authorize("admin", "commissaire"), validateArbitre, updateArbitre);
+router.delete("/:id", authenticate, authorize("admin"), deleteArbitre);
+router.get("/:id/matchs", authenticate, getArbitreMatchs);
 
 module.exports = router;

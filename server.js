@@ -8,6 +8,7 @@ const errorHandler = require("./middlewares/error.middleware");
 const arbitreRoutes = require("./routes/arbitre.routes");
 const matchRoutes = require("./routes/match.routes");
 const affectationRoutes = require("./routes/affectation.routes");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,6 +21,7 @@ app.use(logger);
 app.use("/arbitres", arbitreRoutes);
 app.use("/matchs", matchRoutes);
 app.use("/affectations", affectationRoutes);
+app.use("/auth", authRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({
