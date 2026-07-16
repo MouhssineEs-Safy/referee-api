@@ -88,3 +88,5 @@ npm start
 
 ## Testing
 Import the provided `postman_collection.json` into Postman to test all available endpoints.
+
+Last updated: Thu Jul 16 12:46:53 +01 2026
