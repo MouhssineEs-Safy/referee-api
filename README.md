@@ -88,3 +88,4 @@ npm start
 
 ## Testing
 Import the provided `postman_collection.json` into Postman to test all available endpoints.
+## GitHub Workflow Practice
